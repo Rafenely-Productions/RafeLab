@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 456 456">
+  <defs>
+    <radialGradient id="devAura" cx="228" cy="228" r="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.30" />
+      <stop offset="68%" stop-color="#F97316" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="devHexFill" x1="128" y1="108" x2="328" y2="348" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D200E" />
+      <stop offset="100%" stop-color="#171007" />
+    </linearGradient>
+    <linearGradient id="devAccent" x1="124" y1="108" x2="332" y2="348" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient warm glow strictly inside macOS/Android adaptive icon safe circle (r <= 134) -->
+  <circle cx="228" cy="228" r="134" fill="url(#devAura)" />
+
+  <!-- Rounded hexagonal lab badge (Dev amber/orange channel palette) -->
+  <path
+    d="M 210.68 106 Q 228 96 245.32 106 L 325 152 Q 342.32 162 342.32 182 L 342.32 274 Q 342.32 294 325 304 L 245.32 350 Q 228 360 210.68 350 L 131 304 Q 113.68 294 113.68 274 L 113.68 182 Q 113.68 162 131 152 Z"
+    fill="url(#devHexFill)"
+    stroke="url(#devAccent)"
+    stroke-width="8"
+    stroke-linejoin="round" />
+
+  <!-- Subtle top specular edge -->
+  <path
+    d="M 136 158 L 214 113 Q 228 105 242 113 L 320 158"
+    fill="none"
+    stroke="#FDE68A"
+    stroke-opacity="0.20"
+    stroke-width="2.5"
+    stroke-linecap="round" />
+
+  <!-- Geometric R monogram (shifted up to accommodate DEV pill) -->
+  <path
+    d="M 152 156 H 192 A 34 34 0 0 1 207 220.5 L 228 272 H 206 L 187 224 H 172 V 272 H 152 Z M 172 176 V 204 H 192 A 14 14 0 0 0 192 176 Z"
+    fill="#FFFBEB"
+    fill-rule="evenodd" />
+
+  <!-- Geometric L monogram -->
+  <path
+    d="M 246 156 H 266 V 252 H 304 V 272 H 246 Z"
+    fill="url(#devAccent)" />
+
+  <!-- Lab prism diamond node -->
+  <path
+    d="M 291 156 L 304 169 L 291 182 L 278 169 Z"
+    fill="#FDE047" />
+
+  <!-- High-contrast DEV channel badge (pure vector paths, no text elements) -->
+  <rect x="182" y="286" width="92" height="30" rx="15" fill="url(#devAccent)" />
+  <g fill="#171007" fill-rule="evenodd">
+    <!-- D -->
+    <path d="M 202 293 H 208 A 8 8 0 0 1 208 309 H 202 Z M 205.5 296.4 V 305.6 H 208 A 4.6 4.6 0 0 0 208 296.4 Z" />
+    <!-- E -->
+    <path d="M 222 293 H 234 V 296.2 H 225.5 V 299.4 H 232.5 V 302.6 H 225.5 V 305.8 H 234 V 309 H 222 Z" />
+    <!-- V -->
+    <path d="M 240 293 H 243.8 L 247 304.2 L 250.2 293 H 254 L 249 309 H 245 Z" />
+  </g>
+</svg>
