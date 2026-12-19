@@ -46,8 +46,15 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- App Icon -->
-        <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0b0e14" />
+        <!-- App Icon (channel-aware: stable vs dev) -->
+        <MauiIcon Condition="'$(_NormalizedRafeChannel)' != 'dev'"
+                  Include="Resources\AppIcon\appicon.svg"
+                  ForegroundFile="Resources\AppIcon\appiconfg.svg"
+                  Color="#0b0e14" />
+        <MauiIcon Condition="'$(_NormalizedRafeChannel)' == 'dev'"
+                  Include="Resources\AppIcon\appicon.svg"
+                  ForegroundFile="Resources\AppIcon\appiconfg-dev.svg"
+                  Color="#1b1206" />
 
         <!-- Splash Screen -->
         <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0b0e14" BaseSize="128,128" />

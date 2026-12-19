@@ -1,4 +1,29 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="456" height="456" fill="#512BD4" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 456 456">
+  <defs>
+    <radialGradient id="bgTopGlow" cx="228" cy="96" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgBottomShade" cx="228" cy="456" r="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Translucent surface lighting and lab micro-grid layered over MauiIcon channel Color -->
+  <rect x="0" y="0" width="456" height="456" fill="url(#bgTopGlow)" />
+  <rect x="0" y="0" width="456" height="456" fill="url(#bgBottomShade)" />
+
+  <g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1.5">
+    <line x1="114" y1="0" x2="114" y2="456" />
+    <line x1="228" y1="0" x2="228" y2="456" />
+    <line x1="342" y1="0" x2="342" y2="456" />
+    <line x1="0" y1="114" x2="456" y2="114" />
+    <line x1="0" y1="228" x2="456" y2="228" />
+    <line x1="0" y1="342" x2="456" y2="342" />
+  </g>
+
+  <circle cx="228" cy="228" r="178" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2" />
 </svg>
