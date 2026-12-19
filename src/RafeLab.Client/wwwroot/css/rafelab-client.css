@@ -1,0 +1,142 @@
+/* ==========================================================================
+   RafeLab.Client — Shell styles built exclusively on rafenely-tokens.css
+   ========================================================================== */
+
+.rl-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-space-6);
+    max-width: var(--rf-content-max-width);
+}
+
+.rl-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-space-2);
+}
+
+.rl-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rf-space-3);
+}
+
+.rl-title {
+    margin: 0;
+    font-size: var(--rf-text-2xl);
+    line-height: var(--rf-line-height-tight);
+    color: var(--rf-text-primary);
+}
+
+.rl-subtitle {
+    margin: 0;
+    font-size: var(--rf-text-base);
+    color: var(--rf-text-secondary);
+    line-height: var(--rf-line-height-relaxed);
+}
+
+.rl-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--rf-space-1) var(--rf-space-3);
+    border-radius: var(--rf-radius-full);
+    font-size: var(--rf-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--rf-border-subtle);
+}
+
+.rl-badge--stable {
+    color: var(--rf-success);
+    background-color: var(--rf-success-bg);
+    border-color: var(--rf-success-border);
+}
+
+.rl-badge--dev {
+    color: var(--rf-warning);
+    background-color: var(--rf-warning-bg);
+    border-color: var(--rf-warning-border);
+}
+
+.rl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--rf-space-4);
+}
+
+.rl-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-space-3);
+    padding: var(--rf-space-5);
+    background-color: var(--rf-bg-surface);
+    border: 1px solid var(--rf-border-subtle);
+    border-radius: var(--rf-radius-lg);
+    box-shadow: var(--rf-shadow-sm);
+}
+
+.rl-card-title {
+    margin: 0;
+    font-size: var(--rf-text-lg);
+    color: var(--rf-text-primary);
+}
+
+.rl-card-description {
+    margin: 0;
+    font-size: var(--rf-text-sm);
+    color: var(--rf-text-secondary);
+    line-height: var(--rf-line-height-normal);
+}
+
+.rl-link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: var(--rf-space-2) var(--rf-space-4);
+    border-radius: var(--rf-radius-md);
+    background-color: var(--rf-accent);
+    color: var(--rf-accent-contrast);
+    font-size: var(--rf-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--rf-transition-fast);
+}
+
+.rl-link-button:hover {
+    background-color: var(--rf-accent-hover);
+}
+
+.rl-meta-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--rf-space-3);
+}
+
+.rl-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-space-1);
+    padding: var(--rf-space-3);
+    border-radius: var(--rf-radius-md);
+    background-color: var(--rf-bg-surface-elevated);
+    border: 1px solid var(--rf-border-subtle);
+}
+
+.rl-meta-row dt {
+    font-size: var(--rf-text-xs);
+    color: var(--rf-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.rl-meta-row dd {
+    margin: 0;
+    font-size: var(--rf-text-sm);
+    color: var(--rf-text-primary);
+    font-family: var(--rf-font-mono);
+    word-break: break-word;
+}

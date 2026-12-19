@@ -1,0 +1,30 @@
+@page "/sandbox"
+
+@inject IAppBuildInfo BuildInfo
+
+<section class="rl-page" data-page="bridge-sandbox">
+    <header class="rl-header">
+        <h1 class="rl-title">RafeLab.BridgeSandbox</h1>
+        <p class="rl-subtitle">
+            Módulo reservado para utilidades de diagnóstico de Self-Update, conectividad y Version Slots (Fase 4).
+        </p>
+    </header>
+
+    <article class="rl-card">
+        <h2 class="rl-card-title">Slot detectado</h2>
+        <dl class="rl-meta-list">
+            <div class="rl-meta-row">
+                <dt>Canal activo</dt>
+                <dd>@BuildInfo.Channel.ToDisplayName()</dd>
+            </div>
+            <div class="rl-meta-row">
+                <dt>ApplicationId</dt>
+                <dd><code>@BuildInfo.ApplicationId</code></dd>
+            </div>
+            <div class="rl-meta-row">
+                <dt>Versión</dt>
+                <dd><code>@BuildInfo.Version</code></dd>
+            </div>
+        </dl>
+    </article>
+</section>

@@ -1,0 +1,4 @@
+# Test-only analyzer configuration for xUnit / bUnit suites
+[*.cs]
+# Permit standard xUnit Given_When_Then / Subject_Scenario underscores in test method names
+dotnet_diagnostic.CA1707.severity = none

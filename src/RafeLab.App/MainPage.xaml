@@ -1,0 +1,10 @@
+﻿<ContentPage xmlns:client="clr-namespace:RafeLab.Client;assembly=RafeLab.Client"
+             x:Class="RafeLab.App.MainPage">
+
+    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
+        <BlazorWebView.RootComponents>
+            <RootComponent Selector="#app" ComponentType="{x:Type client:RafeLabRoutes}" />
+        </BlazorWebView.RootComponents>
+    </BlazorWebView>
+
+</ContentPage>

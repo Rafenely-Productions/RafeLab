@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <TargetFrameworks>net11.0-maccatalyst</TargetFrameworks>
+        <TargetFrameworks Condition="'$(IncludeAndroidTarget)' == 'true'">$(TargetFrameworks);net11.0-android</TargetFrameworks>
+        <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+
+        <OutputType>Exe</OutputType>
+        <RootNamespace>RafeLab.App</RootNamespace>
+        <UseMaui>true</UseMaui>
+        <SingleProject>true</SingleProject>
+        <!-- Disable MAUI CSS handling so Blazor can handle it -->
+        <EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+        <!-- Version Slots: -p:RafeChannel=dev (default: stable) -->
+        <RafeChannel Condition="'$(RafeChannel)' == ''">stable</RafeChannel>
+        <_NormalizedRafeChannel>$(RafeChannel.ToLowerInvariant())</_NormalizedRafeChannel>
+
+        <!-- Display name -->
+        <ApplicationTitle Condition="'$(_NormalizedRafeChannel)' == 'dev'">RafeLab Dev</ApplicationTitle>
+        <ApplicationTitle Condition="'$(_NormalizedRafeChannel)' != 'dev'">RafeLab</ApplicationTitle>
+
+        <!-- App Identifier -->
+        <ApplicationId Condition="'$(_NormalizedRafeChannel)' == 'dev'">com.rafestudios.rafelab.dev</ApplicationId>
+        <ApplicationId Condition="'$(_NormalizedRafeChannel)' != 'dev'">com.rafestudios.rafelab</ApplicationId>
+
+        <!-- Versions -->
+        <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+        <ApplicationVersion>1</ApplicationVersion>
+
+        <!-- Unpackaged Windows desktop host -->
+        <WindowsPackageType>None</WindowsPackageType>
+
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+        <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AssemblyMetadata Include="RafeChannel" Value="$(_NormalizedRafeChannel)" />
+        <AssemblyMetadata Include="RafeApplicationId" Value="$(ApplicationId)" />
+        <AssemblyMetadata Include="RafeApplicationTitle" Value="$(ApplicationTitle)" />
+        <AssemblyMetadata Include="RafeDisplayVersion" Value="$(ApplicationDisplayVersion)" />
+        <AssemblyMetadata Include="RafeTargetFramework" Value="$(TargetFramework)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- App Icon -->
+        <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0b0e14" />
+
+        <!-- Splash Screen -->
+        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0b0e14" BaseSize="128,128" />
+
+        <!-- Images -->
+        <MauiImage Include="Resources\Images\*" />
+
+        <!-- Custom Fonts -->
+        <MauiFont Include="Resources\Fonts\*" />
+
+        <!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+        <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../RafeLab.Core/RafeLab.Core.csproj" />
+        <ProjectReference Include="../RafeLab.Client/RafeLab.Client.csproj" />
+    </ItemGroup>
+
+</Project>

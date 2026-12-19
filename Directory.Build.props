@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <!-- Estándar global .NET 11 de RafeStudios (maui-clean-app) -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+
+    <!-- Target Android estrictamente opt-in (-p:IncludeAndroidTarget=true) -->
+    <IncludeAndroidTarget Condition="'$(IncludeAndroidTarget)' == ''">false</IncludeAndroidTarget>
+
+    <!-- Ruta relativa estándar hacia el repositorio hermano Rafenely.UI.Foundation -->
+    <RafenelyUiFoundationProject>$(MSBuildThisFileDirectory)../Rafenely.UI.Foundation/src/Rafenely.UI.Foundation/Rafenely.UI.Foundation.csproj</RafenelyUiFoundationProject>
+  </PropertyGroup>
+
+  <!-- Compilación estricta sin warnings en Release -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Documentación XML obligatoria en APIs públicas dentro de src/ -->
+  <PropertyGroup Condition="'$(IsTestProject)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests')) and !$(MSBuildProjectName.EndsWith('.UnitTests')) and !$(MSBuildProjectName.EndsWith('.IntegrationTests')) and !$(MSBuildProjectName.EndsWith('.ArchitectureTests'))">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

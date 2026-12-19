@@ -1,0 +1,18 @@
+<Router AppAssembly="@typeof(RafeLabRoutes).Assembly"
+        AdditionalAssemblies="@RafeLabClientServiceCollectionExtensions.AdditionalRouterAssemblies">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(RafenelyMainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(RafenelyMainLayout)">
+            <section class="rl-page" data-page="not-found">
+                <header class="rl-header">
+                    <h1 class="rl-title">Ruta no encontrada</h1>
+                    <p class="rl-subtitle">La vista solicitada no está disponible en RafeLab.</p>
+                </header>
+                <NavLink class="rl-link-button" href="/">Volver a Inicio</NavLink>
+            </section>
+        </LayoutView>
+    </NotFound>
+</Router>

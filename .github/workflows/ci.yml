@@ -1,0 +1,112 @@
+name: CI (.NET 11)
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+      - 'fix/**'
+      - 'chore/**'
+      - 'docs/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 11 — RafeLab)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: RafeLab
+
+    steps:
+      - name: Checkout RafeLab
+        uses: actions/checkout@v4
+        with:
+          path: RafeLab
+
+      - name: Checkout Rafenely.UI.Foundation (sibling relative path)
+        uses: actions/checkout@v4
+        with:
+          repository: Rafenely-Productions/Rafenely.UI.Foundation
+          path: Rafenely.UI.Foundation
+          token: ${{ secrets.RAFENELY_UI_FOUNDATION_TOKEN || github.token }}
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Build Linux-compatible projects (Release -warnaserror)
+        run: |
+          dotnet build src/RafeLab.Core/RafeLab.Core.csproj --configuration Release -warnaserror
+          dotnet build src/RafeLab.Client/RafeLab.Client.csproj --configuration Release -warnaserror
+          dotnet build tests/RafeLab.Tests/RafeLab.Tests.csproj --configuration Release -warnaserror
+          dotnet build tests/RafeLab.ArchitectureTests/RafeLab.ArchitectureTests.csproj --configuration Release -warnaserror
+
+      - name: Test RafeLab.Tests (TRX & XPlat Code Coverage)
+        run: >
+          dotnet test tests/RafeLab.Tests/RafeLab.Tests.csproj
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+          --collect:"XPlat Code Coverage"
+
+      - name: Test RafeLab.ArchitectureTests (TRX & XPlat Code Coverage)
+        run: >
+          dotnet test tests/RafeLab.ArchitectureTests/RafeLab.ArchitectureTests.csproj
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=architecture-test-results.trx"
+          --results-directory ./TestResults
+          --collect:"XPlat Code Coverage"
+
+      - name: Generate Coverage Report & Publish Step Summary
+        if: always()
+        run: |
+          COVERAGE_FILES=$(find TestResults -name 'coverage.cobertura.xml' 2>/dev/null || true)
+          if [ -z "$COVERAGE_FILES" ]; then
+            echo "## CI Summary — RafeLab" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "No se generaron archivos \`coverage.cobertura.xml\` en esta ejecución." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          dotnet tool install --global dotnet-reportgenerator-globaltool
+          export PATH="$PATH:$HOME/.dotnet/tools"
+
+          reportgenerator \
+            -reports:"TestResults/**/coverage.cobertura.xml" \
+            -targetdir:"TestResults/CoverageReport" \
+            -reporttypes:"MarkdownSummaryGithub;HtmlInline_AzurePipelines;Cobertura" \
+            -title:"RafeLab — Code Coverage (.NET 11)"
+
+          {
+            echo "## CI Summary — RafeLab (\`maui-clean-app\`)"
+            echo ""
+            echo "- **Projects:** \`RafeLab.Core\`, \`RafeLab.Client\`, \`RafeLab.Tests\`, \`RafeLab.ArchitectureTests\`"
+            echo "- **Configuration:** \`Release\` (\`-warnaserror\`)"
+            echo ""
+            cat TestResults/CoverageReport/SummaryGithub.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Test & Coverage Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-and-coverage-RafeLab
+          path: RafeLab/TestResults
+          retention-days: 7
+          if-no-files-found: warn

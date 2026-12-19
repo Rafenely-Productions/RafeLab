@@ -1,0 +1,82 @@
+# ==============================================================================
+# RafeStudios — .gitignore estándar (macOS / Linux / .NET 11)
+# ==============================================================================
+
+# Directorios locales privados y herramientas del desarrollador
+_local/
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Library/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# .NET / Build / Resultados de pruebas y cobertura
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.xml
+coverage*.json
+
+# NuGet / Paquetes / Cachés
+.local/
+.nuget/
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# MAUI / Apple / Android
+*.apk
+*.aab
+*.ipa
+*.app/
+!src/RafeLab.App/
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# IDEs y editores
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo

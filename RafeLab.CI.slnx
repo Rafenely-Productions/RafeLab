@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RafeLab.Core/RafeLab.Core.csproj" />
+    <Project Path="src/RafeLab.Client/RafeLab.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RafeLab.Tests/RafeLab.Tests.csproj" />
+    <Project Path="tests/RafeLab.ArchitectureTests/RafeLab.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

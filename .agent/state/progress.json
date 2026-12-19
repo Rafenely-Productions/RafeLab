@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "RafeLab",
+  "archetype": "maui-clean-app",
+  "planStatus": "DRAFT",
+  "branch": "main",
+  "status": "WaitingApproval",
+  "currentPhase": 1,
+  "totalPhases": 4,
+  "lastGreenCommit": null,
+  "updatedAt": "2026-12-19T18:33:00Z",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Scaffolding .NET 11, Rafenely.UI.Foundation, CI con cobertura y ArchitectureTests",
+      "status": "completed",
+      "completedAt": "2026-12-19T18:33:00Z",
+      "commit": null
+    },
+    {
+      "phase": 2,
+      "name": "Motor puro de RafeLab.SpaceArcade en RafeLab.Core",
+      "status": "pending",
+      "completedAt": null,
+      "commit": null
+    },
+    {
+      "phase": 3,
+      "name": "UI jugable de RafeLab.SpaceArcade en RafeLab.Client",
+      "status": "pending",
+      "completedAt": null,
+      "commit": null
+    },
+    {
+      "phase": 4,
+      "name": "Módulo RafeLab.BridgeSandbox",
+      "status": "pending",
+      "completedAt": null,
+      "commit": null
+    }
+  ],
+  "metrics": {
+    "testsTotal": 26,
+    "testsPassed": 26,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "lineCoveragePercent": 99.15,
+    "branchCoveragePercent": 93.1,
+    "releaseWarnings": 0
+  },
+  "circuitBreaker": {
+    "consecutiveSameErrorCount": 0,
+    "threshold": 2,
+    "lastErrorSignature": null
+  },
+  "blockers": [],
+  "pullRequest": {
+    "number": null,
+    "url": null,
+    "reviewVerdict": null
+  }
+}

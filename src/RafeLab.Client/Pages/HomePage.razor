@@ -1,0 +1,58 @@
+@page "/"
+
+@inject IAppBuildInfo BuildInfo
+
+<section class="rl-page" data-page="home">
+    <header class="rl-header">
+        <div class="rl-title-row">
+            <h1 class="rl-title">@BuildInfo.ApplicationTitle</h1>
+            <span class="rl-badge @(BuildInfo.IsDevelopmentSlot ? "rl-badge--dev" : "rl-badge--stable")"
+                  data-channel="@BuildInfo.Channel.ToChannelId()">
+                @BuildInfo.Channel.ToDisplayName()
+            </span>
+        </div>
+        <p class="rl-subtitle">
+            Sandbox de RafeStudios para validar RafeStation, Rafenely.UI.Foundation, Vibe Packs y Version Slots (.NET 11).
+        </p>
+    </header>
+
+    <div class="rl-grid">
+        <article class="rl-card" data-module="space-arcade">
+            <h2 class="rl-card-title">RafeLab.SpaceArcade</h2>
+            <p class="rl-card-description">
+                Banco de pruebas visual, táctil y sonoro estilo Space Invaders sobre tokens de Rafenely.UI.Foundation.
+            </p>
+            <NavLink class="rl-link-button" href="/arcade">Abrir SpaceArcade</NavLink>
+        </article>
+
+        <article class="rl-card" data-module="bridge-sandbox">
+            <h2 class="rl-card-title">RafeLab.BridgeSandbox</h2>
+            <p class="rl-card-description">
+                Diagnóstico de Self-Update, canales aislados Stable/Dev, conectividad y pruebas de rollback.
+            </p>
+            <NavLink class="rl-link-button" href="/sandbox">Abrir BridgeSandbox</NavLink>
+        </article>
+    </div>
+
+    <section class="rl-card rl-meta-card" aria-label="Metadatos del build">
+        <h2 class="rl-card-title">Metadatos activos</h2>
+        <dl class="rl-meta-list">
+            <div class="rl-meta-row">
+                <dt>Canal</dt>
+                <dd>@BuildInfo.Channel.ToDisplayName()</dd>
+            </div>
+            <div class="rl-meta-row">
+                <dt>ApplicationId</dt>
+                <dd><code>@BuildInfo.ApplicationId</code></dd>
+            </div>
+            <div class="rl-meta-row">
+                <dt>Versión</dt>
+                <dd><code>@BuildInfo.InformationalVersion</code></dd>
+            </div>
+            <div class="rl-meta-row">
+                <dt>Plataforma</dt>
+                <dd><code>@BuildInfo.TargetPlatform</code></dd>
+            </div>
+        </dl>
+    </section>
+</section>
